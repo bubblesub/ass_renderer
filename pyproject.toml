@@ -2,7 +2,7 @@
 name = "ass_renderer"
 version = "0.4"
 description = "Render ASS subtitles as numpy bitmaps."
-authors = ["Marcin Kurczewski <dash@wind.garden>"]
+authors = ["Laura Kurczewska <dash@bad.pink>"]
 license = "GPLv3"
 readme = "README.md"
 repository = "https://github.com/bubblesub/ass_renderer"

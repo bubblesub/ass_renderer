@@ -1,5 +1,5 @@
 # bubblesub - ASS subtitle editor
-# Copyright (C) 2018 Marcin Kurczewski
+# Copyright (C) 2018 Laura Kurczewska
 # Copyright (c) 2014 Tony Young
 #
 # This program is free software: you can redistribute it and/or modify
