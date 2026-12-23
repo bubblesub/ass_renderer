@@ -15,14 +15,15 @@ jobs:
       - run: uvx prek run --all-files --show-diff-on-failure
 
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
         python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get install -y libass9
+      # the reference images are pixel-exact for 24.04's libass and fonts
+      - run: sudo apt-get install -y libass9 fonts-liberation
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: ${{ matrix.python-version }}

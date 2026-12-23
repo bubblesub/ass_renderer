@@ -23,6 +23,9 @@ Dialogue: 0,0:00:06.21,0:00:07.22,Default,,0,0,0,,Ako!{NOTE:アコ}
 Dialogue: 0,0:00:08.71,0:00:10.95,Default,,0,0,0,,- Shizu!\\N- Ako!
 """
 
+# the references are libass 0.17 on Ubuntu 24.04 with fonts-liberation, as
+# in CI: the style's Arial is whatever font stands in for it, Liberation
+# Sans there, and another stand-in renders differently
 TESTS_PATH = Path(__file__).parent
 
 

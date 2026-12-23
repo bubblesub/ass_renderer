@@ -9,13 +9,14 @@ on:
 
 jobs:
   publish:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment: pypi
     permissions:
       id-token: write
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get install -y libass9
+      # the reference images are pixel-exact for 24.04's libass and fonts
+      - run: sudo apt-get install -y libass9 fonts-liberation
       - uses: astral-sh/setup-uv@v6
       - run: uv run pytest -q
       - name: Check the tag matches the version
