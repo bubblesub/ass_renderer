@@ -15,16 +15,13 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-# pylint: disable=attribute-defined-outside-init
-# pylint: disable=invalid-name
-# pylint: disable=protected-access
 
 import ctypes
 import ctypes.util
 import logging
 from collections.abc import Callable, Iterator
 from enum import IntEnum
-from typing import Any, Optional
+from typing import Any
 
 import ass_parser
 from ass_parser import write_ass
@@ -44,7 +41,7 @@ assert _libc_path, "libc was not found"
 _libc = ctypes.cdll.LoadLibrary(_libc_path)
 
 
-def _encode_str(text: Optional[str]) -> Optional[bytes]:
+def _encode_str(text: str | None) -> bytes | None:
     return None if text is None else text.encode("utf-8")
 
 
@@ -149,9 +146,6 @@ class AssLibrary(ctypes.Structure):
         self._internal_fields: Any = {}
         self._message_level = message_level
 
-        if not ctypes.byref(self):
-            raise RuntimeError("could not initialize libass")
-
         self.extract_fonts = False
 
         self._message_cb_ref = MESSAGE_CB_FUNC_TYPE(self._message_cb)
@@ -237,9 +231,9 @@ class AssRenderer(ctypes.Structure):
 
     def set_fonts(
         self,
-        default_font: Optional[str] = None,
-        default_family: Optional[str] = None,
-        fontconfig_config: Optional[str] = None,
+        default_font: str | None = None,
+        default_family: str | None = None,
+        fontconfig_config: str | None = None,
     ) -> None:
         _libass.ass_set_fonts(
             ctypes.byref(self),

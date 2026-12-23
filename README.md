@@ -17,14 +17,17 @@ git clone https://github.com/bubblesub/ass_renderer.git
 cd ass_renderer
 
 # Install to a local venv:
-poetry install
+uv sync
 
 # Install pre-commit hooks:
-poetry run pre-commit install
+uvx prek install
 
-# Enter the venv:
-poetry shell
+# Run the tests and the linters:
+uv run pytest
+uvx prek run --all-files
 ```
 
-This project uses [poetry](https://python-poetry.org/) for packaging,
-install instructions at [poetry#installation](https://python-poetry.org/docs/#installation)
+This project uses [uv](https://docs.astral.sh/uv/) for packaging, install
+instructions at [uv#installation](https://docs.astral.sh/uv/getting-started/installation/).
+Linting is done by [ruff](https://docs.astral.sh/ruff/) and
+[ty](https://docs.astral.sh/ty/), run through [prek](https://prek.j178.dev/).
