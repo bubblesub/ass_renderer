@@ -1,12 +1,15 @@
 repos:
-
-- repo: https://github.com/pycqa/isort
-  rev: 5.9.2
-  hooks:
-  - id: isort
-    additional_dependencies: [toml]
-- repo: https://github.com/psf/black
-  rev: 21.6b0
-  hooks:
-  - id: black
-
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.14.10
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+  - repo: local
+    hooks:
+      - id: ty
+        name: ty
+        entry: uv run --with ty ty check
+        language: system
+        types: [python]
+        pass_filenames: false

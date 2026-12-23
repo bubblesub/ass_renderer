@@ -19,7 +19,6 @@
 
 import ctypes
 from fractions import Fraction
-from typing import Optional, Union
 
 import numpy as np
 import PIL.Image
@@ -36,9 +35,9 @@ class AssRenderer:
         self._library = libass.AssLibrary()
         self._renderer = self._library.make_renderer()
         self._renderer.set_fonts()
-        self._track: Optional[libass.AssTrack] = None
-        self.ass_file: Optional[AssFile] = None
-        self.video_resolution: Optional[tuple[int, int]] = None
+        self._track: libass.AssTrack | None = None
+        self.ass_file: AssFile | None = None
+        self.video_resolution: tuple[int, int] | None = None
 
     def set_source(
         self,
@@ -60,8 +59,8 @@ class AssRenderer:
         self._renderer.frame_size = video_resolution
 
     def render(
-        self, time: int, aspect_ratio: Union[float, Fraction] = Fraction(1, 1)
-    ) -> PIL.Image:
+        self, time: int, aspect_ratio: float | Fraction = Fraction(1, 1)
+    ) -> PIL.Image.Image:
         """Render the ASS data to a PIL.Image bitmap.
 
         :param time: PTS to render at
@@ -120,7 +119,8 @@ class AssRenderer:
 
         ret = PIL.Image.fromarray(image_data)
         ret = ret.resize(
-            (int(ret.width * aspect_ratio), ret.height), PIL.Image.LANCZOS
+            (int(ret.width * aspect_ratio), ret.height),
+            PIL.Image.Resampling.LANCZOS,
         )
         final = PIL.Image.new("RGBA", self._renderer.frame_size)
         final.paste(ret, ((self._renderer.frame_size[0] - ret.width) // 2, 0))
